@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "codecanyon/ticket-management-app",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Laravel Ticket Management Helpdesk with SLA, categories, priorities, and internal notes.",
+    "keywords": ["laravel", "helpdesk", "ticket-management", "sla"],
     "license": "MIT",
     "require": {
         "php": "^8.2",

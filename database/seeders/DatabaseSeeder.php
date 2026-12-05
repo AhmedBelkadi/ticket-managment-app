@@ -3,12 +3,6 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\User;
-use App\Models\Ticket;
-use App\Models\TicketReply;
-use Spatie\Permission\Models\Role;
-use Faker\Factory as Faker;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,10 +12,9 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             RolesAndPermissionsSeeder::class,
             UserSeeder::class,
+            CategorySeeder::class,
             TicketSeeder::class,
             ReplySeeder::class,
         ]);
     }
-    
 }
-

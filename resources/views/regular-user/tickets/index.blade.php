@@ -15,7 +15,6 @@
         </a>
     </div>
 
-    <!-- Filters -->
     <div class="card mb-4">
         <div class="card-body">
             <form method="GET" action="{{ route('tickets.index') }}" class="row g-3">
@@ -29,10 +28,10 @@
                 </div>
                 <div class="col-md-4">
                     <label for="search" class="form-label">Rechercher</label>
-                    <input type="text" 
-                           class="form-control" 
-                           id="search" 
-                           name="search" 
+                    <input type="text"
+                           class="form-control"
+                           id="search"
+                           name="search"
                            value="{{ request('search') }}"
                            placeholder="Rechercher par titre...">
                 </div>
@@ -48,7 +47,6 @@
         </div>
     </div>
 
-    <!-- Tickets List -->
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover mb-0">
@@ -56,6 +54,9 @@
                     <tr>
                         <th>№ Ticket</th>
                         <th>Titre</th>
+                        <th>Catégorie</th>
+                        <th>Priorité</th>
+                        <th>SLA</th>
                         <th>Statut</th>
                         <th>Date de création</th>
                         <th>Actions</th>
@@ -63,9 +64,25 @@
                 </thead>
                 <tbody>
                     @forelse($tickets as $ticket)
-                        <tr>
+                        <tr class="{{ $ticket->is_breached ? 'table-danger' : '' }}">
                             <td>#{{ $ticket->id }}</td>
                             <td>{{ $ticket->title }}</td>
+                            <td>{{ $ticket->category?->name ?? '—' }}</td>
+                            <td>
+                                <span class="badge {{ $ticket->priorityBadgeClass() }}">{{ $ticket->priorityLabel() }}</span>
+                            </td>
+                            <td>
+                                @if($ticket->due_date)
+                                    <span class="{{ $ticket->is_breached ? 'text-danger fw-bold' : 'text-muted' }}">
+                                        {{ $ticket->due_date->format('d/m/Y H:i') }}
+                                    </span>
+                                    @if($ticket->is_breached)
+                                        <span class="badge bg-danger ms-1">BREACHED</span>
+                                    @endif
+                                @else
+                                    —
+                                @endif
+                            </td>
                             <td>
                                 @switch($ticket->status)
                                     @case('open')
@@ -78,15 +95,14 @@
                             </td>
                             <td>{{ $ticket->created_at->format('d/m/Y H:i') }}</td>
                             <td>
-                                <a href="{{ route('tickets.show', $ticket) }}" 
-                                   class="btn btn-sm btn-info">
+                                <a href="{{ route('tickets.show', $ticket) }}" class="btn btn-sm btn-info">
                                     <i class='bx bx-show me-1'></i>Voir
                                 </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center py-4">
+                            <td colspan="8" class="text-center py-4">
                                 <div class="text-muted">
                                     <i class='bx bx-info-circle mb-2 fs-3'></i>
                                     <p class="mb-0">Aucun ticket trouvé</p>
@@ -103,13 +119,4 @@
             </div>
         @endif
     </div>
-@endsection
-
-@section('scripts')
-<script>
-    // Initialize date inputs with flatpickr if needed
-    document.addEventListener('DOMContentLoaded', function() {
-        // You can add any additional JavaScript for the filters here
-    });
-</script>
 @endsection

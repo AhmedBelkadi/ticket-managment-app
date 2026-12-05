@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-// TicketReply.php
 class TicketReply extends Model
 {
     use HasFactory;
@@ -13,7 +12,12 @@ class TicketReply extends Model
     protected $fillable = [
         'ticket_id',
         'user_id',
-        'message'
+        'message',
+        'is_internal',
+    ];
+
+    protected $casts = [
+        'is_internal' => 'boolean',
     ];
 
     public function ticket()
@@ -26,4 +30,3 @@ class TicketReply extends Model
         return $this->belongsTo(User::class);
     }
 }
-
